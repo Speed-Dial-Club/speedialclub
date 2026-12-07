@@ -4,14 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFF9F5" />
+  <meta name="theme-color" content="#D60B2A" />
 
   <title>Creator Registration | Speed Dial Club</title>
   <meta
     name="description"
-    content="Join Speed Dial Club's creator network. Register your profile for exciting brand collaborations."
+    content="Join the Speed Dial Club creator network and unlock exciting brand collaborations."
   />
 
+  <link rel="icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -23,14 +24,12 @@
     :root {
       --sdc-red: #D60B2A;
       --sdc-red-dark: #B80923;
-      --sdc-cream: #FFF9F5;
       --sdc-white: #FFFFFF;
-      --sdc-text: #241C1D;
-      --sdc-muted: #817779;
-      --sdc-border: #EDE3DF;
-      --sdc-soft-red: #FCE9EC;
+      --sdc-text: #171717;
+      --sdc-muted: #777B82;
+      --sdc-border: #E1E3E6;
       --sdc-radius: 22px;
-      --sdc-shadow: 0 12px 45px rgba(55, 22, 25, 0.06);
+      --sdc-shadow: 0 18px 55px rgba(0, 0, 0, 0.08);
     }
 
     * {
@@ -43,7 +42,8 @@
 
     body {
       margin: 0;
-      background: var(--sdc-cream);
+      min-height: 100vh;
+      background: var(--sdc-red);
       color: var(--sdc-text);
       font-family: "DM Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -62,158 +62,170 @@
 
     .page-shell {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      width: 100%;
-      padding: 22px 24px;
+      padding: 48px 20px;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
     }
 
-    .brand {
+    .registration-card {
+      width: 100%;
+      max-width: 880px;
+      background: var(--sdc-white);
+      border-radius: var(--sdc-radius);
+      padding: 48px 50px;
+      box-shadow: var(--sdc-shadow);
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .brand-header {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      color: var(--sdc-red);
-      font-family: "Manrope", sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.7px;
+      text-align: center;
+      margin-bottom: 38px;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      background: var(--sdc-red);
-      color: white;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      font-weight: 800;
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      margin-bottom: 12px;
     }
 
-    .main-content {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 18px 64px;
-      flex: 1;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 24px 12px 30px;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--sdc-soft-red);
+    .brand-name {
       color: var(--sdc-red);
-      border-radius: 100px;
-      padding: 8px 13px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
-    .hero h1 {
-      margin: 18px 0 12px;
+    .brand-header h1 {
+      margin: 16px 0 8px;
       font-family: "Manrope", sans-serif;
-      font-size: clamp(34px, 7vw, 52px);
+      font-size: clamp(30px, 5vw, 38px);
       font-weight: 800;
-      letter-spacing: -2.4px;
-      line-height: 1.08;
+      letter-spacing: -1.8px;
+      line-height: 1.15;
     }
 
-    .hero h1 span {
-      color: var(--sdc-red);
-    }
-
-    .hero p {
-      max-width: 450px;
-      margin: 0 auto;
+    .brand-header p {
+      margin: 0;
       color: var(--sdc-muted);
-      font-size: 15px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
-    .form-card {
-      background: var(--sdc-white);
-      border: 1px solid rgba(237, 227, 223, 0.8);
-      border-radius: var(--sdc-radius);
-      box-shadow: var(--sdc-shadow);
-      padding: 28px;
-      animation: fadeUp 0.7s ease 0.1s both;
+    .form-section {
+      margin-top: 34px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-number {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--sdc-red);
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 4px;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--sdc-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: #ECEDEF;
+      margin: 34px 0;
     }
 
     .form-placeholder {
       text-align: center;
-      padding: 42px 18px;
+      padding: 38px 20px;
+      border: 1px dashed var(--sdc-border);
+      border-radius: 16px;
+      background: #FCFCFC;
     }
 
     .placeholder-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
-      background: var(--sdc-soft-red);
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 17px;
+      background: #FCE9EC;
       color: var(--sdc-red);
       display: grid;
       place-items: center;
-      font-size: 28px;
+      font-size: 26px;
     }
 
-    .form-placeholder h2 {
+    .form-placeholder h3 {
       font-family: "Manrope", sans-serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.6px;
-      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+      margin: 0 0 9px;
     }
 
     .form-placeholder p {
       color: var(--sdc-muted);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       margin: 0;
     }
 
     .footer {
       text-align: center;
-      padding: 0 20px 28px;
-      color: var(--sdc-muted);
+      margin-top: 30px;
+      color: white;
       font-size: 12px;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .footer a {
-      color: var(--sdc-red);
+      color: white;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Premium loader */
+    /* Loading animation */
 
     .loader-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: var(--sdc-cream);
+      background: var(--sdc-red);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 22px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      gap: 20px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     .loader-overlay.hidden {
@@ -223,10 +235,10 @@
     }
 
     .loader-symbol {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       position: relative;
-      animation: loaderRotate 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      animation: loaderRotate 1.5s linear infinite;
     }
 
     .loader-symbol::before,
@@ -234,29 +246,29 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 17px;
       border: 3px solid transparent;
     }
 
     .loader-symbol::before {
-      border-top-color: var(--sdc-red);
-      border-right-color: var(--sdc-red);
-      animation: loaderPulse 1.1s ease-in-out infinite alternate;
+      border-top-color: white;
+      border-right-color: white;
+      animation: loaderPulse 0.9s ease-in-out infinite alternate;
     }
 
     .loader-symbol::after {
       inset: 9px;
-      border-bottom-color: #F3A6B2;
-      border-left-color: #F3A6B2;
-      animation: loaderPulse 1.1s ease-in-out infinite alternate-reverse;
+      border-bottom-color: rgba(255, 255, 255, 0.55);
+      border-left-color: rgba(255, 255, 255, 0.55);
+      animation: loaderPulse 0.9s ease-in-out infinite alternate-reverse;
     }
 
     .loader-text {
       font-family: "Manrope", sans-serif;
-      color: var(--sdc-red);
+      color: white;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       animation: textFade 1.4s ease-in-out infinite;
     }
@@ -286,7 +298,7 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(15px);
       }
       to {
         opacity: 1;
@@ -294,34 +306,49 @@
       }
     }
 
-    @media (max-width: 560px) {
-      .topbar {
-        padding: 18px 16px;
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 18px 12px;
       }
 
-      .main-content {
-        padding: 12px 14px 42px;
+      .registration-card {
+        padding: 30px 20px;
+        border-radius: 19px;
       }
 
-      .hero {
-        padding: 24px 6px 26px;
+      .brand-header {
+        margin-bottom: 30px;
       }
 
-      .hero h1 {
-        letter-spacing: -1.7px;
+      .brand-header h1 {
+        letter-spacing: -1.2px;
       }
 
-      .hero p {
+      .brand-header p {
         font-size: 14px;
       }
 
-      .form-card {
-        padding: 20px 16px;
-        border-radius: 20px;
+      .section-heading {
+        gap: 12px;
+      }
+
+      .section-number {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 18px;
+      }
+
+      .section-heading p {
+        font-size: 13px;
       }
 
       .form-placeholder {
-        padding: 32px 8px;
+        padding: 28px 12px;
       }
     }
 
@@ -344,43 +371,53 @@
   </div>
 
   <div class="page-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">S</div>
-        <span>speed dial club</span>
-      </div>
-    </header>
+    <main class="registration-card">
 
-    <main class="main-content">
-      <section class="hero">
-        <div class="eyebrow">
-          <span>✦</span>
-          Creator Community
-        </div>
+      <header class="brand-header">
+        <img
+          src="/favicon.ico"
+          alt="Speed Dial Club logo"
+          class="brand-mark"
+        />
 
-        <h1>Your next big<br /><span>collab starts here.</span></h1>
+        <div class="brand-name">Speed Dial Club</div>
+
+        <h1>Creator Registration</h1>
 
         <p>
-          Join the Speed Dial Club creator network.
-          Tell us a little about yourself and unlock exciting brand collaborations.
+          Join our creator community in a few simple steps.
         </p>
-      </section>
+      </header>
 
-      <section class="form-card">
+      <section class="form-section">
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <div>
+            <h2>Your Details</h2>
+            <p>Let's get to know you.</p>
+          </div>
+        </div>
+
         <div class="form-placeholder">
           <div class="placeholder-icon">✦</div>
-          <h2>Creator registration</h2>
+          <h3>Registration form</h3>
           <p>
-            Your registration form will appear here.
-            We're setting up the experience for you.
+            Your creator registration fields will appear here.
+            We're building your experience.
           </p>
         </div>
       </section>
+
     </main>
 
     <footer class="footer">
       Made with ♥ by Speed Dial Club<br />
-      <a href="https://www.instagram.com/speedialclub" target="_blank" rel="noopener noreferrer">
+
+      <a
+        href="https://www.instagram.com/speedialclub"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Follow us on Instagram
       </a>
     </footer>
@@ -390,7 +427,7 @@
     window.addEventListener("load", function () {
       setTimeout(function () {
         document.getElementById("pageLoader").classList.add("hidden");
-      }, 700);
+      }, 650);
     });
   </script>
 </body>
