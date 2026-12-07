@@ -14,7 +14,7 @@
 
   <link rel="icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
@@ -60,23 +60,31 @@
       cursor: pointer;
     }
 
+    /* Main page layout */
+
     .page-shell {
       min-height: 100vh;
-      padding: 48px 20px;
+      width: 100%;
+      padding: 48px 20px 24px;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
     }
+
+    /* White registration card */
 
     .registration-card {
       width: 100%;
       max-width: 880px;
+      margin: 0 auto;
       background: var(--sdc-white);
       border-radius: var(--sdc-radius);
       padding: 48px 50px;
       box-shadow: var(--sdc-shadow);
       animation: fadeUp 0.65s ease both;
     }
+
+    /* Branding */
 
     .brand-header {
       display: flex;
@@ -117,6 +125,8 @@
       font-size: 16px;
       line-height: 1.6;
     }
+
+    /* Form sections */
 
     .form-section {
       margin-top: 34px;
@@ -164,6 +174,8 @@
       margin: 34px 0;
     }
 
+    /* Temporary form placeholder */
+
     .form-placeholder {
       text-align: center;
       padding: 38px 20px;
@@ -199,24 +211,31 @@
       margin: 0;
     }
 
-   .footer {
-  width: 100%;
-  text-align: center;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid #ECEDEF;
-  color: var(--sdc-muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
+    /* Footer: outside the white card, centered at page bottom */
 
-.footer a {
-  color: var(--sdc-red);
-  text-decoration: none;
-  font-weight: 700;
-}
+    .footer {
+      width: 100%;
+      margin-top: auto;
+      padding: 32px 12px 8px;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 12px;
+      line-height: 1.8;
+    }
 
-    /* Loading animation */
+    .footer a {
+      display: inline-block;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer a:hover {
+      opacity: 0.8;
+    }
+
+    /* Loading screen */
 
     .loader-overlay {
       position: fixed;
@@ -276,6 +295,8 @@
       animation: textFade 1.4s ease-in-out infinite;
     }
 
+    /* Animations */
+
     @keyframes loaderRotate {
       to {
         transform: rotate(360deg);
@@ -294,8 +315,12 @@
     }
 
     @keyframes textFade {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
+      0%, 100% {
+        opacity: 0.45;
+      }
+      50% {
+        opacity: 1;
+      }
     }
 
     @keyframes fadeUp {
@@ -309,9 +334,11 @@
       }
     }
 
+    /* Mobile responsiveness */
+
     @media (max-width: 600px) {
       .page-shell {
-        padding: 18px 12px;
+        padding: 18px 12px 20px;
       }
 
       .registration-card {
@@ -353,6 +380,10 @@
       .form-placeholder {
         padding: 28px 12px;
       }
+
+      .footer {
+        padding-top: 26px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -368,14 +399,20 @@
 </head>
 
 <body>
+
+  <!-- Loading screen -->
   <div class="loader-overlay" id="pageLoader">
     <div class="loader-symbol"></div>
     <div class="loader-text">Speed Dial Club</div>
   </div>
 
+  <!-- Main page -->
   <div class="page-shell">
+
+    <!-- White card -->
     <main class="registration-card">
 
+      <!-- Brand header -->
       <header class="brand-header">
         <img
           src="/favicon.ico"
@@ -392,9 +429,12 @@
         </p>
       </header>
 
+      <!-- Registration section placeholder -->
       <section class="form-section">
+
         <div class="section-heading">
           <div class="section-number">01</div>
+
           <div>
             <h2>Your Details</h2>
             <p>Let's get to know you.</p>
@@ -403,16 +443,20 @@
 
         <div class="form-placeholder">
           <div class="placeholder-icon">✦</div>
+
           <h3>Registration form</h3>
+
           <p>
             Your creator registration fields will appear here.
             We're building your experience.
           </p>
         </div>
+
       </section>
 
     </main>
 
+    <!-- Footer outside the card -->
     <footer class="footer">
       Made with ♥ by Speed Dial Club<br />
 
@@ -424,8 +468,10 @@
         Follow us on Instagram
       </a>
     </footer>
+
   </div>
 
+  <!-- Loader behavior -->
   <script>
     window.addEventListener("load", function () {
       setTimeout(function () {
@@ -433,5 +479,6 @@
       }, 650);
     });
   </script>
+
 </body>
 </html>
