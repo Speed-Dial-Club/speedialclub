@@ -2,483 +2,528 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#D60B2A" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#D60B2A">
+<title>Creator Registration | Speed Dial Club</title>
+<link rel="icon" href="/favicon.ico">
 
-  <title>Creator Registration | Speed Dial Club</title>
-  <meta
-    name="description"
-    content="Join the Speed Dial Club creator network and unlock exciting brand collaborations."
-  />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --sdc-red: #D60B2A;
-      --sdc-red-dark: #B80923;
-      --sdc-white: #FFFFFF;
-      --sdc-text: #171717;
-      --sdc-muted: #777B82;
-      --sdc-border: #E1E3E6;
-      --sdc-radius: 22px;
-      --sdc-shadow: 0 18px 55px rgba(0, 0, 0, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--sdc-red);
-      color: var(--sdc-text);
-      font-family: "DM Sans", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    /* Main page layout */
-
-    .page-shell {
-      min-height: 100vh;
-      width: 100%;
-      padding: 48px 20px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* White registration card */
-
-    .registration-card {
-      width: 100%;
-      max-width: 880px;
-      margin: 0 auto;
-      background: var(--sdc-white);
-      border-radius: var(--sdc-radius);
-      padding: 48px 50px;
-      box-shadow: var(--sdc-shadow);
-      animation: fadeUp 0.65s ease both;
-    }
-
-    /* Branding */
-
-    .brand-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      object-fit: contain;
-      margin-bottom: 12px;
-    }
-
-    .brand-name {
-      color: var(--sdc-red);
-      font-family: "Manrope", sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-    }
-
-    .brand-header h1 {
-      margin: 16px 0 8px;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(30px, 5vw, 38px);
-      font-weight: 800;
-      letter-spacing: -1.8px;
-      line-height: 1.15;
-    }
-
-    .brand-header p {
-      margin: 0;
-      color: var(--sdc-muted);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    /* Form sections */
-
-    .form-section {
-      margin-top: 34px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-number {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--sdc-red);
-      color: white;
-      font-family: "Manrope", sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 4px;
-      font-family: "Manrope", sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--sdc-muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .section-divider {
-      height: 1px;
-      background: #ECEDEF;
-      margin: 34px 0;
-    }
-
-    /* Temporary form placeholder */
-
-    .form-placeholder {
-      text-align: center;
-      padding: 38px 20px;
-      border: 1px dashed var(--sdc-border);
-      border-radius: 16px;
-      background: #FCFCFC;
-    }
-
-    .placeholder-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 16px;
-      border-radius: 17px;
-      background: #FCE9EC;
-      color: var(--sdc-red);
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-    }
-
-    .form-placeholder h3 {
-      font-family: "Manrope", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin: 0 0 9px;
-    }
-
-    .form-placeholder p {
-      color: var(--sdc-muted);
-      font-size: 14px;
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* Footer: outside the white card, centered at page bottom */
-
-    .footer {
-      width: 100%;
-      margin-top: auto;
-      padding: 32px 12px 8px;
-      text-align: center;
-      color: #FFFFFF;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .footer a {
-      display: inline-block;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      transition: opacity 0.2s ease;
-    }
-
-    .footer a:hover {
-      opacity: 0.8;
-    }
-
-    /* Loading screen */
-
-    .loader-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--sdc-red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 20px;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-
-    .loader-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loader-symbol {
-      width: 56px;
-      height: 56px;
-      position: relative;
-      animation: loaderRotate 1.5s linear infinite;
-    }
-
-    .loader-symbol::before,
-    .loader-symbol::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 17px;
-      border: 3px solid transparent;
-    }
-
-    .loader-symbol::before {
-      border-top-color: white;
-      border-right-color: white;
-      animation: loaderPulse 0.9s ease-in-out infinite alternate;
-    }
-
-    .loader-symbol::after {
-      inset: 9px;
-      border-bottom-color: rgba(255, 255, 255, 0.55);
-      border-left-color: rgba(255, 255, 255, 0.55);
-      animation: loaderPulse 0.9s ease-in-out infinite alternate-reverse;
-    }
-
-    .loader-text {
-      font-family: "Manrope", sans-serif;
-      color: white;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      animation: textFade 1.4s ease-in-out infinite;
-    }
-
-    /* Animations */
-
-    @keyframes loaderRotate {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @keyframes loaderPulse {
-      from {
-        opacity: 0.35;
-        transform: scale(0.92);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes textFade {
-      0%, 100% {
-        opacity: 0.45;
-      }
-      50% {
-        opacity: 1;
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Mobile responsiveness */
-
-    @media (max-width: 600px) {
-      .page-shell {
-        padding: 18px 12px 20px;
-      }
-
-      .registration-card {
-        padding: 30px 20px;
-        border-radius: 19px;
-      }
-
-      .brand-header {
-        margin-bottom: 30px;
-      }
-
-      .brand-header h1 {
-        letter-spacing: -1.2px;
-      }
-
-      .brand-header p {
-        font-size: 14px;
-      }
-
-      .section-heading {
-        gap: 12px;
-      }
-
-      .section-number {
-        flex-basis: 40px;
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-      }
-
-      .section-heading h2 {
-        font-size: 18px;
-      }
-
-      .section-heading p {
-        font-size: 13px;
-      }
-
-      .form-placeholder {
-        padding: 28px 12px;
-      }
-
-      .footer {
-        padding-top: 26px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+<style>
+:root {
+  --red:#D60B2A;
+  --red-dark:#B80923;
+  --white:#FFFFFF;
+  --text:#171717;
+  --muted:#777B82;
+  --border:#E1E3E6;
+  --soft:#FFF5F6;
+  --radius:22px;
+  --shadow:0 18px 55px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;background:var(--red);color:var(--text);
+  font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased
+}
+input,select,textarea,button{font:inherit}
+button{cursor:pointer}
+.page-shell{
+  min-height:100vh;width:100%;padding:48px 20px 24px;
+  display:flex;flex-direction:column;align-items:center
+}
+.registration-card{
+  width:100%;max-width:880px;margin:0 auto;background:white;
+  border-radius:var(--radius);padding:48px 50px;box-shadow:var(--shadow);
+  animation:fadeUp .65s ease both
+}
+.brand-header{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  margin-bottom:38px
+}
+.brand-mark{width:46px;height:46px;object-fit:contain;margin-bottom:12px}
+.brand-name{
+  color:var(--red);font-family:Manrope,sans-serif;font-size:13px;
+  font-weight:800;letter-spacing:2.5px;text-transform:uppercase
+}
+.brand-header h1{
+  margin:16px 0 8px;font-family:Manrope,sans-serif;
+  font-size:clamp(30px,5vw,38px);font-weight:800;letter-spacing:-1.8px;line-height:1.15
+}
+.brand-header p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.progress-wrap{margin:0 0 34px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-label{font-size:12px;font-weight:700;color:var(--muted)}
+.progress-value{font-size:12px;font-weight:800;color:var(--red)}
+.progress-track{height:6px;background:#F0F0F0;border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--red);border-radius:99px;transition:width .3s ease}
+.form-section{margin-top:34px}
+.section-heading{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.section-number{
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;
+  border-radius:13px;background:var(--red);color:white;
+  font-family:Manrope,sans-serif;font-size:14px;font-weight:800
+}
+.section-heading h2{margin:0 0 4px;font-family:Manrope,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.section-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.section-divider{height:1px;background:#ECEDEF;margin:34px 0}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label,.field-label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#303030}
+.required{color:var(--red)}
+.optional{font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}
+input,select,textarea{
+  width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--border);
+  border-radius:11px;background:#fff;color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--red);box-shadow:0 0 0 3px rgba(214,11,42,.08)
+}
+input::placeholder,textarea::placeholder{color:#A4A4A4}
+input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
+.helper{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
+.tier-box{
+  min-height:48px;padding:12px 14px;border:1px solid var(--border);
+  border-radius:11px;background:#F8F8F8;display:flex;align-items:center;
+  justify-content:space-between;font-weight:700;font-size:13px
+}
+.tier-pill{padding:5px 10px;border-radius:99px;background:#FCE9EC;color:var(--red);font-size:11px;font-weight:800}
+.niche-card{
+  padding:18px;border:1px solid var(--border);border-radius:15px;
+  margin-bottom:16px;background:#FCFCFC
+}
+.niche-card-title{font-size:13px;font-weight:800;margin-bottom:15px}
+.niche-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.toggle-row{
+  min-height:48px;display:flex;align-items:center;justify-content:space-between;
+  border:1px solid var(--border);border-radius:11px;padding:10px 14px
+}
+.toggle-row span{font-size:13px;font-weight:600}
+.switch{position:relative;width:42px;height:24px;flex-shrink:0}
+.switch input{width:0;height:0;opacity:0}
+.switch-track{
+  position:absolute;inset:0;background:#D7D7D7;border-radius:99px;transition:.2s
+}
+.switch-track:before{
+  content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;
+  background:white;border-radius:50%;transition:.2s
+}
+.switch input:checked+.switch-track{background:var(--red)}
+.switch input:checked+.switch-track:before{transform:translateX(18px)}
+.language-placeholder{
+  padding:14px;border:1px solid var(--border);border-radius:11px;
+  font-size:13px;color:var(--muted);line-height:1.6
+}
+.consent-box{
+  display:flex;gap:12px;align-items:flex-start;padding:16px;
+  border:1px solid var(--border);border-radius:12px;background:#FCFCFC
+}
+.consent-box input{width:18px;height:18px;min-height:18px;margin-top:2px;accent-color:var(--red);flex-shrink:0}
+.consent-box label{font-weight:500;font-size:13px;line-height:1.6;margin:0}
+.consent-box a{color:var(--red);font-weight:700;text-decoration:none}
+.submit-area{margin-top:36px}
+.submit-btn{
+  width:100%;min-height:54px;border:0;border-radius:12px;background:var(--red);
+  color:white;font-family:Manrope,sans-serif;font-size:14px;font-weight:800;
+  transition:background .2s,transform .2s
+}
+.submit-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.submit-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+.footer{
+  width:100%;margin-top:auto;padding:32px 12px 8px;text-align:center;
+  color:white;font-size:12px;line-height:1.8
+}
+.footer a{display:inline-block;color:white;text-decoration:none;font-weight:700}
+.footer a:hover{opacity:.8}
+.loader-overlay{
+  position:fixed;inset:0;z-index:9999;background:var(--red);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+  transition:opacity .4s ease,visibility .4s ease
+}
+.loader-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-symbol{width:56px;height:56px;position:relative;animation:loaderRotate 1.5s linear infinite}
+.loader-symbol:before,.loader-symbol:after{
+  content:"";position:absolute;inset:0;border-radius:17px;border:3px solid transparent
+}
+.loader-symbol:before{border-top-color:white;border-right-color:white;animation:loaderPulse .9s ease-in-out infinite alternate}
+.loader-symbol:after{
+  inset:9px;border-bottom-color:rgba(255,255,255,.55);
+  border-left-color:rgba(255,255,255,.55);animation:loaderPulse .9s ease-in-out infinite alternate-reverse
+}
+.loader-text{
+  font-family:Manrope,sans-serif;color:white;font-size:12px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;animation:textFade 1.4s ease-in-out infinite
+}
+@keyframes loaderRotate{to{transform:rotate(360deg)}}
+@keyframes loaderPulse{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes textFade{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .page-shell{padding:18px 12px 20px}
+  .registration-card{padding:30px 20px;border-radius:19px}
+  .brand-header{margin-bottom:30px}
+  .brand-header h1{letter-spacing:-1.2px}
+  .brand-header p{font-size:14px}
+  .section-heading{gap:12px}
+  .section-number{flex-basis:40px;width:40px;height:40px;border-radius:12px}
+  .section-heading h2{font-size:18px}
+  .section-heading p{font-size:13px}
+  .field-grid,.niche-grid{grid-template-columns:1fr}
+  .footer{padding-top:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 
 <body>
+<div class="loader-overlay" id="pageLoader">
+  <div class="loader-symbol"></div>
+  <div class="loader-text">Speed Dial Club</div>
+</div>
 
-  <!-- Loading screen -->
-  <div class="loader-overlay" id="pageLoader">
-    <div class="loader-symbol"></div>
-    <div class="loader-text">Speed Dial Club</div>
+<div class="page-shell">
+<main class="registration-card">
+
+<header class="brand-header">
+  <img src="/favicon.ico" alt="Speed Dial Club logo" class="brand-mark">
+  <div class="brand-name">Speed Dial Club</div>
+  <h1>Creator Registration</h1>
+  <p>Join our creator community in a few simple steps.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">PROFILE COMPLETENESS</span>
+    <span class="progress-value" id="progressValue">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</div>
+
+<form id="creatorForm">
+
+<!-- SECTION 01 -->
+<section class="form-section">
+<div class="section-heading">
+  <div class="section-number">01</div>
+  <div><h2>Your Details</h2><p>Let's get to know you.</p></div>
+</div>
+
+<div class="field-grid">
+  <div class="field">
+    <label for="firstName">First Name <span class="required">*</span></label>
+    <input id="firstName" name="firstName" required placeholder="Your first name">
+  </div>
+  <div class="field">
+    <label for="lastName">Last Name <span class="required">*</span></label>
+    <input id="lastName" name="lastName" required placeholder="Your last name">
+  </div>
+  <div class="field">
+    <label for="phone">Phone Number <span class="required">*</span></label>
+    <input id="phone" name="phone" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+    <div class="helper">Enter your Indian mobile number without +91 or spaces.</div>
+  </div>
+  <div class="field">
+    <label for="email">Email Address <span class="required">*</span></label>
+    <input id="email" name="email" type="email" required placeholder="you@example.com">
+  </div>
+  <div class="field full">
+    <label for="instagram">Instagram Profile <span class="required">*</span></label>
+    <input id="instagram" name="instagram" required placeholder="@yourusername or profile link">
+    <div class="helper">Please ensure this is your public creator profile.</div>
+  </div>
+  <div class="field">
+    <label for="followers">Followers <span class="required">*</span></label>
+    <input id="followers" name="followers" type="number" min="0" step="1" required placeholder="e.g. 25000">
+  </div>
+  <div class="field">
+    <label>Creator Tier</label>
+    <div class="tier-box">
+      <span id="tierText">Calculated automatically</span>
+      <span class="tier-pill" id="tierPill">—</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 02 -->
+<section class="form-section">
+<div class="section-heading">
+  <div class="section-number">02</div>
+  <div><h2>Location</h2><p>Where are you based?</p></div>
+</div>
+
+<div class="field-grid">
+  <div class="field">
+    <label for="primaryState">Primary State <span class="required">*</span></label>
+    <select id="primaryState" name="primaryState" required>
+      <option value="">Select state</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="primaryCity">Primary City <span class="required">*</span></label>
+    <select id="primaryCity" name="primaryCity" required disabled>
+      <option value="">Select state first</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="secondaryState">Secondary State <span class="optional">(Optional)</span></label>
+    <select id="secondaryState" name="secondaryState">
+      <option value="">Select state</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="secondaryCity">Secondary City <span class="optional">(Optional)</span></label>
+    <select id="secondaryCity" name="secondaryCity" disabled>
+      <option value="">Select state first</option>
+    </select>
+  </div>
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 03 -->
+<section class="form-section">
+<div class="section-heading">
+  <div class="section-number">03</div>
+  <div><h2>Creator Niches</h2><p>What kind of content do you create?</p></div>
+</div>
+
+<div class="niche-card">
+  <div class="niche-card-title">Niche 1 <span class="required">*</span></div>
+  <div class="niche-grid">
+    <div class="field">
+      <label for="niche1Bucket">Niche Bucket</label>
+      <select id="niche1Bucket" name="niche1Bucket" required>
+        <option value="">Select bucket</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="niche1">Niche</label>
+      <select id="niche1" name="niche1" required disabled>
+        <option value="">Select bucket first</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="niche-card">
+  <div class="niche-card-title">Niche 2 <span class="optional">(Optional)</span></div>
+  <div class="niche-grid">
+    <div class="field">
+      <label for="niche2Bucket">Niche Bucket</label>
+      <select id="niche2Bucket" name="niche2Bucket">
+        <option value="">Select bucket</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="niche2">Niche</label>
+      <select id="niche2" name="niche2" disabled>
+        <option value="">Select bucket first</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="niche-card">
+  <div class="niche-card-title">Niche 3 <span class="optional">(Optional)</span></div>
+  <div class="niche-grid">
+    <div class="field">
+      <label for="niche3Bucket">Niche Bucket</label>
+      <select id="niche3Bucket" name="niche3Bucket">
+        <option value="">Select bucket</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="niche3">Niche</label>
+      <select id="niche3" name="niche3" disabled>
+        <option value="">Select bucket first</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="field">
+  <label for="customNiche">Custom Niche <span class="optional">(Optional)</span></label>
+  <input id="customNiche" name="customNiche" placeholder="Any niche not listed above">
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 04 -->
+<section class="form-section">
+<div class="section-heading">
+  <div class="section-number">04</div>
+  <div><h2>Content & Commercials</h2><p>Tell us about your content and rates.</p></div>
+</div>
+
+<div class="field-grid">
+  <div class="field full">
+    <label>Languages of Content <span class="required">*</span></label>
+    <div class="language-placeholder" id="languagePlaceholder">
+      Language selection will be loaded from the language master list.
+    </div>
+  </div>
+  <div class="field">
+    <label for="reelCommercials">One Non-Collab Reel Rate (₹) <span class="required">*</span></label>
+    <input id="reelCommercials" name="reelCommercials" type="number" min="0" step="1" required placeholder="Your rate in INR">
+  </div>
+  <div class="field">
+    <label>Commercials Negotiable?</label>
+    <div class="toggle-row">
+      <span id="negotiableLabel">No</span>
+      <label class="switch">
+        <input type="checkbox" id="commercialsNegotiable" name="commercialsNegotiable">
+        <span class="switch-track"></span>
+      </label>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SECTION 05 -->
+<section class="form-section">
+<div class="section-heading">
+  <div class="section-number">05</div>
+  <div><h2>Community & Consent</h2><p>One last step before you're in.</p></div>
+</div>
+
+<div class="field-grid">
+  <div class="field full">
+    <label for="followsSDC">Do you follow Speed Dial Club on Instagram? <span class="required">*</span></label>
+    <select id="followsSDC" name="followsSDC" required>
+      <option value="">Select answer</option>
+      <option value="Yes">Yes, I follow @speedialclub</option>
+      <option value="No">Not yet</option>
+    </select>
+    <div class="helper"><a href="https://www.instagram.com/speedialclub" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700;text-decoration:none">Follow Speed Dial Club on Instagram ↗</a></div>
   </div>
 
-  <!-- Main page -->
-  <div class="page-shell">
-
-    <!-- White card -->
-    <main class="registration-card">
-
-      <!-- Brand header -->
-      <header class="brand-header">
-        <img
-          src="/favicon.ico"
-          alt="Speed Dial Club logo"
-          class="brand-mark"
-        />
-
-        <div class="brand-name">Speed Dial Club</div>
-
-        <h1>Creator Registration</h1>
-
-        <p>
-          Join our creator community in a few simple steps.
-        </p>
-      </header>
-
-      <!-- Registration section placeholder -->
-      <section class="form-section">
-
-        <div class="section-heading">
-          <div class="section-number">01</div>
-
-          <div>
-            <h2>Your Details</h2>
-            <p>Let's get to know you.</p>
-          </div>
-        </div>
-
-        <div class="form-placeholder">
-          <div class="placeholder-icon">✦</div>
-
-          <h3>Registration form</h3>
-
-          <p>
-            Your creator registration fields will appear here.
-            We're building your experience.
-          </p>
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- Footer outside the card -->
-    <footer class="footer">
-      Made with ♥ by Speed Dial Club<br />
-
-      <a
-        href="https://www.instagram.com/speedialclub"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Follow us on Instagram
-      </a>
-    </footer>
-
+  <div class="field full">
+    <label for="referralSource">Where did you hear about us? <span class="required">*</span></label>
+    <select id="referralSource" name="referralSource" required>
+      <option value="">Select referral source</option>
+    </select>
   </div>
 
-  <!-- Loader behavior -->
-  <script>
-    window.addEventListener("load", function () {
-      setTimeout(function () {
-        document.getElementById("pageLoader").classList.add("hidden");
-      }, 650);
-    });
-  </script>
+  <div class="field full">
+    <div class="consent-box">
+      <input type="checkbox" id="campaignConsent" name="campaignConsent" required>
+      <label for="campaignConsent">
+        I consent to Speed Dial Club contacting me regarding brand campaigns, collaborations and creator opportunities. <span class="required">*</span>
+      </label>
+    </div>
+  </div>
+</div>
+</section>
 
+<div class="submit-area">
+  <button class="submit-btn" id="submitButton" type="submit">
+    Complete Registration →
+  </button>
+  <div class="submit-note">
+    By registering, you agree to be contacted by Speed Dial Club regarding relevant creator opportunities.
+  </div>
+</div>
+
+</form>
+</main>
+
+<footer class="footer">
+  Made with ♥ by Speed Dial Club<br>
+  <a href="https://www.instagram.com/speedialclub" target="_blank" rel="noopener noreferrer">Follow us on Instagram</a>
+</footer>
+</div>
+
+<script>
+const form = document.getElementById("creatorForm");
+const followersInput = document.getElementById("followers");
+const tierText = document.getElementById("tierText");
+const tierPill = document.getElementById("tierPill");
+const negotiableToggle = document.getElementById("commercialsNegotiable");
+const negotiableLabel = document.getElementById("negotiableLabel");
+
+function calculateTier(count) {
+  if (count < 1000) return "Emerging";
+  if (count < 15000) return "Nano";
+  if (count < 100000) return "Micro";
+  if (count < 500000) return "Macro";
+  return "Mega";
+}
+
+followersInput.addEventListener("input", function () {
+  const count = Number(this.value);
+
+  if (this.value === "" || !Number.isInteger(count) || count < 0) {
+    tierText.textContent = "Calculated automatically";
+    tierPill.textContent = "—";
+  } else {
+    const tier = calculateTier(count);
+    tierText.textContent = tier + " Creator";
+    tierPill.textContent = tier;
+  }
+
+  updateCompleteness();
+});
+
+negotiableToggle.addEventListener("change", function () {
+  negotiableLabel.textContent = this.checked ? "Yes" : "No";
+  updateCompleteness();
+});
+
+function updateCompleteness() {
+  const requiredFields = [
+    "firstName","lastName","phone","email","instagram","followers",
+    "primaryState","primaryCity","niche1Bucket","niche1",
+    "reelCommercials","followsSDC","referralSource"
+  ];
+
+  let completed = 0;
+  requiredFields.forEach(id => {
+    const field = document.getElementById(id);
+    if (field && field.value.trim() !== "") completed++;
+  });
+
+  const consent = document.getElementById("campaignConsent");
+  if (consent.checked) completed++;
+
+  const total = requiredFields.length + 1;
+  const percent = Math.round((completed / total) * 100);
+
+  document.getElementById("progressValue").textContent = percent + "%";
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+form.addEventListener("input", updateCompleteness);
+form.addEventListener("change", updateCompleteness);
+
+/* Backend connection and dropdown data will be wired in the next stage. */
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  alert("The form interface is ready. Registration submission will be connected in the next stage.");
+});
+
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    document.getElementById("pageLoader").classList.add("hidden");
+  }, 650);
+});
+</script>
 </body>
 </html>
