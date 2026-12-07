@@ -374,9 +374,10 @@ input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
 <div class="field-grid">
   <div class="field full">
     <label>Languages of Content <span class="required">*</span></label>
-    <div class="language-placeholder" id="languagePlaceholder">
-      Language selection will be loaded from the language master list.
-    </div>
+    <select id="languages" name="languages" multiple required size="5" aria-label="Languages of Content">
+      <option value="" disabled>Loading languages…</option>
+    </select>
+    <div class="helper">Select all languages you create content in. On desktop, use Ctrl/Cmd to select multiple; on mobile, tap to select.</div>
   </div>
   <div class="field">
     <label for="reelCommercials">One Non-Collab Reel Rate (₹) <span class="required">*</span></label>
@@ -500,10 +501,13 @@ function updateCompleteness() {
     if (field && field.value.trim() !== "") completed++;
   });
 
+  const languageSelect = document.getElementById("languages");
+  if (languageSelect && [...languageSelect.selectedOptions].some(option => option.value)) completed++;
+
   const consent = document.getElementById("campaignConsent");
   if (consent.checked) completed++;
 
-  const total = requiredFields.length + 1;
+  const total = requiredFields.length + 2;
   const percent = Math.round((completed / total) * 100);
 
   document.getElementById("progressValue").textContent = percent + "%";
@@ -513,7 +517,202 @@ function updateCompleteness() {
 form.addEventListener("input", updateCompleteness);
 form.addEventListener("change", updateCompleteness);
 
-/* Backend connection and dropdown data will be wired in the next stage. */
+/* =========================================================
+   MASTER DATA CONNECTION
+========================================================= */
+const API_URL = "https://script.google.com/macros/s/AKfycbyaqbHxoqyvH1uWn7rFzQiwFqsQFebDvtakdec3Ec01pMUhSHpVA0D7OMKQ-h1wWb9b/exec";
+
+const masterDataStatus = document.createElement("div");
+masterDataStatus.id = "masterDataStatus";
+masterDataStatus.className = "helper";
+masterDataStatus.setAttribute("role", "status");
+masterDataStatus.style.textAlign = "center";
+masterDataStatus.style.marginTop = "14px";
+document.querySelector(".submit-area").prepend(masterDataStatus);
+
+function cleanText(value) {
+  return String(value == null ? "" : value).trim();
+}
+
+function getField(obj, candidates) {
+  if (!obj || typeof obj !== "object") return "";
+  const keys = Object.keys(obj);
+  for (const candidate of candidates) {
+    const key = keys.find(k => k.toLowerCase().replace(/[^a-z]/g, "") === candidate.toLowerCase().replace(/[^a-z]/g, ""));
+    if (key && obj[key] != null) return obj[key];
+  }
+  return "";
+}
+
+function uniqueStrings(values) {
+  return [...new Set(values.map(cleanText).filter(Boolean))];
+}
+
+function setOptions(select, values, placeholder) {
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  select.appendChild(first);
+
+  uniqueStrings(values).sort((a, b) => a.localeCompare(b)).forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+}
+
+function extractSimpleList(data, key, candidates) {
+  const source = Array.isArray(data[key]) ? data[key] : [];
+  return source.map(item => {
+    if (typeof item === "string" || typeof item === "number") return cleanText(item);
+    return cleanText(getField(item, candidates));
+  }).filter(Boolean);
+}
+
+function extractLocations(data) {
+  const source = Array.isArray(data.locations) ? data.locations : [];
+  const rows = [];
+
+  source.forEach(item => {
+    if (!item || typeof item !== "object") return;
+
+    const state = cleanText(getField(item, ["state", "stateName", "province", "region"]));
+    const city = cleanText(getField(item, ["city", "cityName", "district", "town"]));
+
+    if (state && city) {
+      rows.push({ state, city });
+      return;
+    }
+
+    // Also support a state entry that contains a city array.
+    if (state) {
+      const cities = getField(item, ["cities", "cityList", "districts"]);
+      if (Array.isArray(cities)) {
+        cities.forEach(c => {
+          const cityName = typeof c === "object"
+            ? cleanText(getField(c, ["city", "cityName", "name", "district"]))
+            : cleanText(c);
+          if (cityName) rows.push({ state, city: cityName });
+        });
+      }
+    }
+  });
+
+  // Also support a nested object such as { State: ["City A", "City B"] }.
+  if (!rows.length && data.locations && !Array.isArray(data.locations) && typeof data.locations === "object") {
+    Object.entries(data.locations).forEach(([state, cities]) => {
+      if (Array.isArray(cities)) cities.forEach(city => rows.push({ state: cleanText(state), city: cleanText(city) }));
+    });
+  }
+
+  return rows.filter(row => row.state && row.city);
+}
+
+function wireLocationPair(stateId, cityId, locations, requiredPlaceholder, optionalPlaceholder) {
+  const stateSelect = document.getElementById(stateId);
+  const citySelect = document.getElementById(cityId);
+  const states = uniqueStrings(locations.map(row => row.state));
+
+  setOptions(stateSelect, states, "Select state");
+  citySelect.innerHTML = "";
+  const initial = document.createElement("option");
+  initial.value = "";
+  initial.textContent = "Select state first";
+  citySelect.appendChild(initial);
+  citySelect.disabled = true;
+
+  stateSelect.addEventListener("change", function () {
+    const selectedState = this.value;
+    const cities = uniqueStrings(locations.filter(row => row.state === selectedState).map(row => row.city));
+    setOptions(citySelect, cities, selectedState ? "Select city" : "Select state first");
+    citySelect.disabled = !selectedState;
+    updateCompleteness();
+  });
+}
+
+function wireNichePair(bucketId, nicheId, niches) {
+  const bucketSelect = document.getElementById(bucketId);
+  const nicheSelect = document.getElementById(nicheId);
+  const buckets = uniqueStrings(niches.map(item => item.bucket));
+
+  setOptions(bucketSelect, buckets, "Select bucket");
+  nicheSelect.innerHTML = '<option value="">Select bucket first</option>';
+  nicheSelect.disabled = true;
+
+  bucketSelect.addEventListener("change", function () {
+    const bucket = this.value;
+    const matchingNiches = uniqueStrings(niches.filter(item => item.bucket === bucket).map(item => item.niche));
+    setOptions(nicheSelect, matchingNiches, bucket ? "Select niche" : "Select bucket first");
+    nicheSelect.disabled = !bucket;
+    updateCompleteness();
+  });
+}
+
+function populateLanguages(languages) {
+  const select = document.getElementById("languages");
+  select.innerHTML = "";
+  uniqueStrings(languages).sort((a, b) => a.localeCompare(b)).forEach(language => {
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language;
+    select.appendChild(option);
+  });
+  if (!select.options.length) {
+    select.innerHTML = '<option value="" disabled>No languages returned by API</option>';
+  }
+}
+
+function populateReferralSources(referrals) {
+  const select = document.getElementById("referralSource");
+  setOptions(select, referrals, "Select referral source");
+}
+
+async function loadMasterData() {
+  masterDataStatus.textContent = "Loading registration dropdown data…";
+  masterDataStatus.style.color = "var(--muted)";
+
+  try {
+    const response = await fetch(API_URL, { method: "GET", cache: "no-store" });
+    if (!response.ok) throw new Error("API returned HTTP " + response.status);
+    const data = await response.json();
+
+    const locations = extractLocations(data);
+    const niches = (Array.isArray(data.niches) ? data.niches : []).map(item => ({
+      bucket: cleanText(getField(item, ["bucket", "nicheBucket", "category"])),
+      niche: cleanText(getField(item, ["niche", "nicheName", "subcategory", "name"]))
+    })).filter(item => item.bucket && item.niche);
+
+    const languages = extractSimpleList(data, "languages", ["language", "languageName", "name", "value"]);
+    const referrals = extractSimpleList(data, "referrals", ["referral", "referralSource", "source", "name", "value"]);
+
+    if (!locations.length) throw new Error("Location data was returned, but its state/city fields could not be identified.");
+    if (!niches.length) throw new Error("Niche data was returned, but its bucket/niche fields could not be identified.");
+    if (!languages.length) throw new Error("No language values were found in the API response.");
+    if (!referrals.length) throw new Error("No referral source values were found in the API response.");
+
+    wireLocationPair("primaryState", "primaryCity", locations);
+    wireLocationPair("secondaryState", "secondaryCity", locations);
+    wireNichePair("niche1Bucket", "niche1", niches);
+    wireNichePair("niche2Bucket", "niche2", niches);
+    wireNichePair("niche3Bucket", "niche3", niches);
+    populateLanguages(languages);
+    populateReferralSources(referrals);
+
+    masterDataStatus.textContent = "Dropdown data connected successfully.";
+    masterDataStatus.style.color = "#218838";
+    updateCompleteness();
+  } catch (error) {
+    console.error("Creator registration master data error:", error);
+    masterDataStatus.textContent = "Could not load dropdown data. Please refresh the page or try again later.";
+    masterDataStatus.style.color = "var(--red)";
+  }
+}
+
+document.getElementById("languages").addEventListener("change", updateCompleteness);
+loadMasterData();
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   alert("The form interface is ready. Registration submission will be connected in the next stage.");
