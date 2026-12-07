@@ -116,6 +116,13 @@ input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
 }
 .switch input:checked+.switch-track{background:var(--red)}
 .switch input:checked+.switch-track:before{transform:translateX(18px)}
+
+.language-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.language-choice{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:#303030;cursor:pointer;transition:border-color .15s,background .15s}
+.language-choice:has(input:checked){border-color:var(--red);background:var(--soft);color:var(--red)}
+.language-choice input{width:17px;min-height:17px;height:17px;margin:0;padding:0;flex:0 0 17px;accent-color:var(--red)}
+.language-loading{grid-column:1/-1;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:600px){.language-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.language-choice{padding:10px;font-size:12px}}
 .language-placeholder{
   padding:14px;border:1px solid var(--border);border-radius:11px;
   font-size:13px;color:var(--muted);line-height:1.6
@@ -374,10 +381,10 @@ input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
 <div class="field-grid">
   <div class="field full">
     <label>Languages of Content <span class="required">*</span></label>
-    <select id="languages" name="languages" multiple required size="5" aria-label="Languages of Content">
-      <option value="" disabled>Loading languages…</option>
-    </select>
-    <div class="helper">Select all languages you create content in. On desktop, use Ctrl/Cmd to select multiple; on mobile, tap to select.</div>
+    <div id="languageOptions" class="language-options" role="group" aria-label="Languages of Content" aria-required="true">
+      <div class="language-loading">Loading language choices…</div>
+    </div>
+    <div class="helper">Choose every language you create content in.</div>
   </div>
   <div class="field">
     <label for="reelCommercials">One Non-Collab Reel Rate (₹) <span class="required">*</span></label>
@@ -501,8 +508,8 @@ function updateCompleteness() {
     if (field && field.value.trim() !== "") completed++;
   });
 
-  const languageSelect = document.getElementById("languages");
-  if (languageSelect && [...languageSelect.selectedOptions].some(option => option.value)) completed++;
+  const languageOptions = document.querySelectorAll('#languageOptions input[name="languages"]:checked');
+  if (languageOptions.length > 0) completed++;
 
   const consent = document.getElementById("campaignConsent");
   if (consent.checked) completed++;
@@ -651,16 +658,28 @@ function wireNichePair(bucketId, nicheId, niches) {
 }
 
 function populateLanguages(languages) {
-  const select = document.getElementById("languages");
-  select.innerHTML = "";
-  uniqueStrings(languages).sort((a, b) => a.localeCompare(b)).forEach(language => {
-    const option = document.createElement("option");
-    option.value = language;
-    option.textContent = language;
-    select.appendChild(option);
+  const container = document.getElementById("languageOptions");
+  container.innerHTML = "";
+  uniqueStrings(languages).sort((a, b) => a.localeCompare(b)).forEach((language, index) => {
+    const label = document.createElement("label");
+    label.className = "language-choice";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "languages";
+    checkbox.value = language;
+    checkbox.id = "language-" + index;
+    checkbox.addEventListener("change", updateCompleteness);
+
+    const text = document.createElement("span");
+    text.textContent = language;
+
+    label.appendChild(checkbox);
+    label.appendChild(text);
+    container.appendChild(label);
   });
-  if (!select.options.length) {
-    select.innerHTML = '<option value="" disabled>No languages returned by API</option>';
+  if (!container.children.length) {
+    container.innerHTML = '<div class="language-loading">No language options were returned by the API.</div>';
   }
 }
 
@@ -710,7 +729,6 @@ async function loadMasterData() {
   }
 }
 
-document.getElementById("languages").addEventListener("change", updateCompleteness);
 loadMasterData();
 
 form.addEventListener("submit", function (event) {
