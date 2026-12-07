@@ -188,6 +188,23 @@ input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+/* Post-registration thank-you state */
+.thank-you-screen{display:none;text-align:center;padding:18px 0 8px;animation:fadeUp .55s ease both}
+.thank-you-screen.active{display:block}
+.thankyou-mark{width:76px;height:76px;margin:0 auto 22px;border-radius:24px;background:#FCE9EC;color:var(--red);display:grid;place-items:center;font-size:38px;font-weight:800}
+.thank-you-screen h2{font-family:Manrope,sans-serif;font-size:clamp(28px,4.8vw,36px);font-weight:800;letter-spacing:-1.2px;margin:0 0 12px}
+.thank-you-screen .lead{color:var(--muted);font-size:15px;line-height:1.7;max-width:560px;margin:0 auto 28px}
+.thankyou-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
+.thankyou-link{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 16px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:800;transition:transform .2s,background .2s}
+.thankyou-link:hover{transform:translateY(-1px)}
+.thankyou-link.primary{background:var(--red);color:#fff}
+.thankyou-link.secondary{background:#FFF5F6;color:var(--red);border:1px solid #F4D5DB}
+.thankyou-copy{width:100%;min-height:50px;border:1px solid var(--border);border-radius:12px;background:white;color:var(--text);font-weight:700;font-size:13px}
+.thankyou-copy:hover{border-color:var(--red);color:var(--red)}
+.thankyou-footnote{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
+@media(max-width:600px){.thankyou-actions{grid-template-columns:1fr}.thank-you-screen{padding-top:8px}}
+
 </style>
 </head>
 
@@ -451,6 +468,20 @@ input:disabled,select:disabled{background:#F7F7F7;color:#999;cursor:not-allowed}
 </div>
 
 </form>
+
+<section id="thankYouScreen" class="thank-you-screen" aria-live="polite" aria-hidden="true">
+  <div class="thankyou-mark" aria-hidden="true">✓</div>
+  <div class="brand-name">Speed Dial Club</div>
+  <h2>You're officially on the list!</h2>
+  <p class="lead">Your creator registration has been received successfully. Thank you for joining the Speed Dial Club community. We'll reach out when relevant campaigns and opportunities come your way.</p>
+  <div class="thankyou-actions">
+    <a class="thankyou-link primary" href="https://group.speedialclub.in/WA001" target="_blank" rel="noopener noreferrer">Join the Creator WhatsApp Group ↗</a>
+    <a class="thankyou-link secondary" href="https://group.speedialclub.in/WA002" target="_blank" rel="noopener noreferrer">Invite a Creator Friend ↗</a>
+  </div>
+  <button class="thankyou-copy" id="copyInviteLink" type="button">Copy friend invite link</button>
+  <p class="thankyou-footnote">Keep an eye on your phone and email for campaign updates. Follow <a href="https://www.instagram.com/speedialclub" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:800;text-decoration:none">@speedialclub</a> for more.</p>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -806,11 +837,36 @@ form.addEventListener("submit", async function (event) {
       throw new Error(result && result.message ? result.message : "Registration could not be completed.");
     }
 
-    submissionStatus.textContent = result.message || "Registration completed successfully!";
-    submissionStatus.style.color = "#218838";
-    submitButton.textContent = "Registration Complete ✓";
-    form.querySelectorAll("input, select, button").forEach(field => field.disabled = true);
-    submissionStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Switch the card to a dedicated post-registration thank-you screen.
+    form.style.display = "none";
+    document.querySelector(".progress-wrap").style.display = "none";
+    document.querySelector(".brand-header").style.display = "none";
+    submissionStatus.style.display = "none";
+    masterDataStatus.style.display = "none";
+
+    const thankYouScreen = document.getElementById("thankYouScreen");
+    thankYouScreen.classList.add("active");
+    thankYouScreen.setAttribute("aria-hidden", "false");
+    thankYouScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    document.getElementById("copyInviteLink").addEventListener("click", async function () {
+      const inviteUrl = "https://group.speedialclub.in/WA002";
+      const button = this;
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        button.textContent = "Copied! ✓";
+      } catch (copyError) {
+        const temp = document.createElement("textarea");
+        temp.value = inviteUrl;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        const copied = document.execCommand("copy");
+        temp.remove();
+        button.textContent = copied ? "Copied! ✓" : inviteUrl;
+      }
+    }, { once: true });
 
   } catch (error) {
     console.error("Creator registration submission error:", error);
