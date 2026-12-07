@@ -731,9 +731,99 @@ async function loadMasterData() {
 
 loadMasterData();
 
-form.addEventListener("submit", function (event) {
+/* =========================================================
+   CREATOR REGISTRATION SUBMISSION
+========================================================= */
+const submitButton = document.getElementById("submitButton");
+const submissionStatus = document.createElement("div");
+submissionStatus.id = "submissionStatus";
+submissionStatus.className = "helper";
+submissionStatus.setAttribute("role", "status");
+submissionStatus.setAttribute("aria-live", "polite");
+submissionStatus.style.textAlign = "center";
+submissionStatus.style.marginTop = "14px";
+document.querySelector(".submit-area").appendChild(submissionStatus);
+
+form.addEventListener("submit", async function (event) {
   event.preventDefault();
-  alert("The form interface is ready. Registration submission will be connected in the next stage.");
+
+  if (!form.reportValidity()) return;
+
+  const languages = [...document.querySelectorAll('#languageOptions input[name="languages"]:checked')]
+    .map(option => option.value);
+
+  if (!languages.length) {
+    submissionStatus.textContent = "Please select at least one content language.";
+    submissionStatus.style.color = "var(--red)";
+    document.getElementById("languageOptions").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const payload = {
+    firstName: document.getElementById("firstName").value.trim(),
+    lastName: document.getElementById("lastName").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    instagram: document.getElementById("instagram").value.trim(),
+    followers: document.getElementById("followers").value,
+    primaryState: document.getElementById("primaryState").value,
+    primaryCity: document.getElementById("primaryCity").value,
+    secondaryState: document.getElementById("secondaryState").value,
+    secondaryCity: document.getElementById("secondaryCity").value,
+    niche1Bucket: document.getElementById("niche1Bucket").value,
+    niche1: document.getElementById("niche1").value,
+    niche2Bucket: document.getElementById("niche2Bucket").value,
+    niche2: document.getElementById("niche2").value,
+    niche3Bucket: document.getElementById("niche3Bucket").value,
+    niche3: document.getElementById("niche3").value,
+    customNiche: document.getElementById("customNiche").value.trim(),
+    languages: languages,
+    reelCommercials: document.getElementById("reelCommercials").value,
+    commercialsNegotiable: document.getElementById("commercialsNegotiable").checked,
+    followsSDC: document.getElementById("followsSDC").value,
+    campaignConsent: document.getElementById("campaignConsent").checked,
+    referralSource: document.getElementById("referralSource").value
+  };
+
+  submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  submitButton.dataset.originalText = submitButton.textContent.trim();
+  submitButton.textContent = "Submitting registration…";
+  submissionStatus.textContent = "Sending your details securely. Please don't close this page.";
+  submissionStatus.style.color = "var(--muted)";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    });
+
+    const result = await response.json();
+
+    if (!result || result.success !== true) {
+      throw new Error(result && result.message ? result.message : "Registration could not be completed.");
+    }
+
+    submissionStatus.textContent = result.message || "Registration completed successfully!";
+    submissionStatus.style.color = "#218838";
+    submitButton.textContent = "Registration Complete ✓";
+    form.querySelectorAll("input, select, button").forEach(field => field.disabled = true);
+    submissionStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  } catch (error) {
+    console.error("Creator registration submission error:", error);
+    let message = error.message || "Something went wrong while submitting.";
+    if (error instanceof TypeError) {
+      message = "We couldn't confirm the submission due to a connection issue. Please try again. If you already clicked submit, contact Speed Dial Club before submitting again.";
+    }
+    submissionStatus.textContent = message;
+    submissionStatus.style.color = "var(--red)";
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+    submitButton.textContent = submitButton.dataset.originalText || "Complete Registration →";
+  }
 });
 
 window.addEventListener("load", function () {
